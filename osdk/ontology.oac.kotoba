@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for network-awai/app-watashi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology network.awai.watashirelaynetwork.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "network-awai/app-watashi")
+  (:iri-base "https://itonami.cloud/ns/watashi-relay-network#")
+
+  (class :watashi-relay-network/RelayNode
+    (:extends [:kotoba/Resource])
+    (:implements [:watashi-relay-network/DomainGovernedArtifact])
+    (:primary-key :watashi-relay-network/entityId)
+    (:required [:watashi-relay-network/entityId :watashi-relay-network/nodeLabel :watashi-relay-network/relayUrl :watashi-relay-network/regionCode :watashi-relay-network/isOperational :watashi-relay-network/lastHeartbeat])
+    (:invariant "A RelayNode must have a valid relayUrl and must not be marked operational without a recent heartbeat.")
+    (:meaning "InfrastructureNode"))
+
+  (class :watashi-relay-network/TransportChannel
+    (:extends [:kotoba/Resource])
+    (:implements [:watashi-relay-network/DomainGovernedArtifact])
+    (:primary-key :watashi-relay-network/entityId)
+    (:required [:watashi-relay-network/entityId :watashi-relay-network/channelMode :watashi-relay-network/bandwidthKbps :watashi-relay-network/latencyMs :watashi-relay-network/isActive :watashi-relay-network/lastProbedAt])
+    (:invariant "A TransportChannel must specify exactly one channelMode and must have a non-null lastProbedAt before activation.")
+    (:meaning "CommunicationLink"))
+
+  (class :watashi-relay-network/ReleaseArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:watashi-relay-network/DomainGovernedArtifact])
+    (:primary-key :watashi-relay-network/entityId)
+    (:required [:watashi-relay-network/entityId :watashi-relay-network/artifactName :watashi-relay-network/artifactFormat :watashi-relay-network/versionTag :watashi-relay-network/isPublished :watashi-relay-network/publishedAt])
+    (:invariant "A ReleaseArtifact cannot be marked published unless it has a valid versionTag and artifactFormat.")
+    (:meaning "VersionedDeliverable"))
+
+  (class :watashi-relay-network/PeerDiscoveryRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:watashi-relay-network/DomainGovernedArtifact])
+    (:primary-key :watashi-relay-network/entityId)
+    (:required [:watashi-relay-network/entityId :watashi-relay-network/peerDid :watashi-relay-network/discoveryMethod :watashi-relay-network/signalStrengthDbm :watashi-relay-network/isTrusted :watashi-relay-network/discoveredAt])
+    (:invariant "A PeerDiscoveryRecord must have a non-empty peerDid and a valid discoveryMethod before being trusted.")
+    (:meaning "NetworkPeer"))
+
+  (class :watashi-relay-network/KotobaRegistryEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:watashi-relay-network/DomainGovernedArtifact])
+    (:primary-key :watashi-relay-network/entityId)
+    (:required [:watashi-relay-network/entityId :watashi-relay-network/conceptName :watashi-relay-network/className :watashi-relay-network/registryVersion :watashi-relay-network/isActive :watashi-relay-network/registeredAt])
+    (:invariant "A KotobaRegistryEntry must map to a valid className and must not be active without a registeredAt timestamp.")
+    (:meaning "OntologyMapping"))
+
+  (class :watashi-relay-network/NativeHostBuild
+    (:extends [:kotoba/Resource])
+    (:implements [:watashi-relay-network/DomainGovernedArtifact])
+    (:primary-key :watashi-relay-network/entityId)
+    (:required [:watashi-relay-network/entityId :watashi-relay-network/targetPlatform :watashi-relay-network/buildNumber :watashi-relay-network/sbomHash :watashi-relay-network/isEnterprise :watashi-relay-network/builtAt])
+    (:invariant "A NativeHostBuild must have a valid targetPlatform and sbomHash before enterprise signing.")
+    (:meaning "PlatformBinary"))
+
+  (relation :watashi-relay-network/routesThroughChannel
+    (:from :watashi-relay-network/RelayNode)
+    (:to :watashi-relay-network/TransportChannel)
+    (:foreign-key :watashi-relay-network/entityId))
+
+  (relation :watashi-relay-network/discoveredPeer
+    (:from :watashi-relay-network/RelayNode)
+    (:to :watashi-relay-network/PeerDiscoveryRecord)
+    (:foreign-key :watashi-relay-network/entityId))
+
+  (relation :watashi-relay-network/publishesArtifact
+    (:from :watashi-relay-network/NativeHostBuild)
+    (:to :watashi-relay-network/ReleaseArtifact)
+    (:foreign-key :watashi-relay-network/entityId))
+
+  (relation :watashi-relay-network/registersConcept
+    (:from :watashi-relay-network/KotobaRegistryEntry)
+    (:to :watashi-relay-network/ReleaseArtifact)
+    (:foreign-key :watashi-relay-network/entityId))
+
+  (relation :watashi-relay-network/connectsToPeer
+    (:from :watashi-relay-network/TransportChannel)
+    (:to :watashi-relay-network/PeerDiscoveryRecord)
+    (:foreign-key :watashi-relay-network/entityId))
+
+  (action :watashi-relay-network/promote-relay-node
+    (:target :watashi-relay-network/RelayNode)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a relay node as operational and begins accepting peer connections."))
+
+  (action :watashi-relay-network/probe-transport-channel
+    (:target :watashi-relay-network/TransportChannel)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a connectivity probe against the transport channel and updates latency and bandwidth metrics."))
+
+  (action :watashi-relay-network/publish-release-artifact
+    (:target :watashi-relay-network/ReleaseArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a release artifact to the registry and records the publication timestamp."))
+
+  (action :watashi-relay-network/trust-discovered-peer
+    (:target :watashi-relay-network/PeerDiscoveryRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a discovered peer as trusted for automatic channel establishment."))
+
+  (action :watashi-relay-network/register-kotoba-concept
+    (:target :watashi-relay-network/KotobaRegistryEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds a new Kotoba S-form concept mapping to the registry."))
+
+  (action :watashi-relay-network/sign-native-host-build
+    (:target :watashi-relay-network/NativeHostBuild)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Applies enterprise code-signing to a native host build and updates the SBOM hash."))
+
+)
