@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-watashi-v1",
+  "ontologyApiName": "networkAwaiAppWatashi",
+  "ontologySha256": "6244206bac4228ed25c61803598a3385afbfcc038e01942eac8235bedf9c37e6",
+  "ontologyMetadataSha256": "7984dcfce3d2a9ff47795af79c6ee2b33c90a33afc4682547c01c65d7389644f",
+  "sdkTreeSha256": "3cee3d573736b4840f56212411772b4e3afeda907f6180dbf31931147bd27406",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "f67dba11abcde87e1ef9f9e6c2527ca9d1f721c23a97a2740f17d6547691c245"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "3085587d205077b3fc5104cc2da4f0ad69254276c088069bebad26dcbe382b4c"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "3228917c42c3c8069f35017b0edbb242a1905e7355e03800c04286652397fd9d"
+    },
+    {
+      "path": "sdk/ontology/actions/probeTransportChannel.ts",
+      "sha256": "e63499f8828f41cdaa808788b29fa6024d0429b3c70a3d315a3f446e8bbb8d92"
+    },
+    {
+      "path": "sdk/ontology/actions/promoteRelayNode.ts",
+      "sha256": "64954725bdebcf6c7934f3565feb7f42d826f756eb2471dfe0cbba821cc73054"
+    },
+    {
+      "path": "sdk/ontology/actions/publishReleaseArtifact.ts",
+      "sha256": "92bbef9df091bf52a9acd1d1153972f35e9ee9959d5792a49b434bdba5820795"
+    },
+    {
+      "path": "sdk/ontology/actions/registerKotobaConcept.ts",
+      "sha256": "8c1e29a68b42ce9f0b4feaa2c8536f7190d85e3145eca018d0ee21b7c1176be7"
+    },
+    {
+      "path": "sdk/ontology/actions/signNativeHostBuild.ts",
+      "sha256": "72c8211c24fdcb124950cdd1872851e671203a5dece243a831f3bc70453122dd"
+    },
+    {
+      "path": "sdk/ontology/actions/trustDiscoveredPeer.ts",
+      "sha256": "be98a791599cdf62f576160a00f4d0506255f4dbb1f4ae14b49e2887d77e164d"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "bdfdce8e7ed84525d24f5836d4e780583e3e1b43cb03dcf9268b3618ea6ad122"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "8e2254fb4e40041d5297fbc269d2eb6ede6650ea665b2bdc35b09f53539b1ed1"
+    },
+    {
+      "path": "sdk/ontology/objects/KotobaRegistryEntry.ts",
+      "sha256": "f30c8eddf8d1be276e20152b63e3238a65cd407d58f883fd75dc1d2474c98fdd"
+    },
+    {
+      "path": "sdk/ontology/objects/NativeHostBuild.ts",
+      "sha256": "60ed337e2aff1f78e170563b7101d1b0e2d85f1977ba58109c174935c82d4419"
+    },
+    {
+      "path": "sdk/ontology/objects/PeerDiscoveryRecord.ts",
+      "sha256": "11c6e8c1348989fd72db60e2c27792813d8fee366b5595a6c0b9680e47a44ca2"
+    },
+    {
+      "path": "sdk/ontology/objects/RelayNode.ts",
+      "sha256": "0af8d23c34aa0d894b89182a26cc0063fb71118109e4a49b81789d20caa5de09"
+    },
+    {
+      "path": "sdk/ontology/objects/ReleaseArtifact.ts",
+      "sha256": "5cbef820345b8e08274ffe840105a1709b8344bfafad2ec564406921d245f810"
+    },
+    {
+      "path": "sdk/ontology/objects/TransportChannel.ts",
+      "sha256": "9940f2d406bd4735a463b5af0a872784ef747cf94b213f89229775ef7e5c124f"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
