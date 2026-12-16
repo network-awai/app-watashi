@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RelayNode } from './RelayNode.js';
 import type { TransportChannel } from './TransportChannel.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,37 +17,40 @@ import type {
 
 export namespace PeerDiscoveryRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'discoveredAt'
     | 'discoveryMethod'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'firstSeenAt'
     | 'governanceStatus'
     | 'isTrusted'
-    | 'peerDid'
+    | 'lastSeenAt'
+    | 'ontologyVerificationState'
+    | 'peerId'
+    | 'repositoryAnchorId'
     | 'signalStrengthDbm'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly relayNode: $SingleLinkAccessor<RelayNode>;
-    readonly transportChannel: $SingleLinkAccessor<TransportChannel>;
+    readonly transportChannels: TransportChannel.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DiscoveredAt'
+     *   display name: 'CreatedAt'
      */
-    readonly discoveredAt: $PropType['timestamp'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -76,6 +78,12 @@ export namespace PeerDiscoveryRecord {
     /**
      *   property status: active
      *
+     *   display name: 'FirstSeenAt'
+     */
+    readonly firstSeenAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -88,9 +96,27 @@ export namespace PeerDiscoveryRecord {
     /**
      *   property status: active
      *
-     *   display name: 'PeerDid'
+     *   display name: 'LastSeenAt'
      */
-    readonly peerDid: $PropType['string'] | undefined;
+    readonly lastSeenAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PeerId'
+     */
+    readonly peerId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +165,7 @@ export interface PeerDiscoveryRecord extends $ObjectTypeDefinition {
     strictProps: PeerDiscoveryRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PeerDiscoveryRecord';
-    description: 'A record of a discovered peer on the local network or via relay advertisement.';
+    description: 'A record of a discovered peer on the Watashi network, including trust state and discovery method.';
     displayName: 'Peer Discovery Record';
     icon: {
       type: 'blueprint';
@@ -148,14 +174,13 @@ export interface PeerDiscoveryRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      relayNode: $ObjectMetadata.Link<RelayNode, false>;
-      transportChannel: $ObjectMetadata.Link<TransportChannel, false>;
+      transportChannels: $ObjectMetadata.Link<TransportChannel, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +189,15 @@ export interface PeerDiscoveryRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DiscoveredAt'
+       *   display name: 'CreatedAt'
        */
-      discoveredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,6 +225,12 @@ export interface PeerDiscoveryRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FirstSeenAt'
+       */
+      firstSeenAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -212,9 +243,27 @@ export interface PeerDiscoveryRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PeerDid'
+       *   display name: 'LastSeenAt'
        */
-      peerDid: $PropertyDef<'string', 'nullable', 'single'>;
+      lastSeenAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PeerId'
+       */
+      peerId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

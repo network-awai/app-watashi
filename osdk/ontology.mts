@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,74 +34,146 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for network-awai/app-watashi under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objRelayNode = defineObject({
-  apiName: "RelayNode",
-  displayName: "Relay Node",
-  pluralDisplayName: "Relay Nodes",
-  description: "A relay server instance that routes and forwards ATProto XRPC requests between peers.",
+export const objNativeHostBuild = defineObject({
+  apiName: "NativeHostBuild",
+  displayName: "Native Host Build",
+  pluralDisplayName: "Native Host Builds",
+  description: "A signed Rust/WASM native host build artifact produced by the watashi-host crate, tracked through its build pipeline and provenance chain.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    nodeLabel: str(),
+    buildId: str(),
+    targetTriple: str(),
+    buildTimestamp: ts(),
+    isSigned: bool(),
+    sbomDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objRelayNode = defineObject({
+  apiName: "RelayNode",
+  displayName: "Relay Node",
+  pluralDisplayName: "Relay Nodes",
+  description: "A relay server instance in the Watashi network, managed via Cloudflare Workers or standalone relay processes.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    nodeId: str(),
     relayUrl: str(),
-    regionCode: str(),
+    capacity: int(),
     isOperational: bool(),
     lastHeartbeat: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    regionCode: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,45 +183,25 @@ export const objTransportChannel = defineObject({
   apiName: "TransportChannel",
   displayName: "Transport Channel",
   pluralDisplayName: "Transport Channels",
-  description: "A communication channel between a Watashi host and a relay node, supporting direct TLS, LAN UDP, or relay WSS modes.",
+  description: "An active transport channel between two peers, supporting direct TLS, LAN UDP, or relay WSS modes.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     channelMode: str(),
-    bandwidthKbps: int(),
     latencyMs: dbl(),
+    bandwidthKbps: dbl(),
     isActive: bool(),
-    lastProbedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objReleaseArtifact = defineObject({
-  apiName: "ReleaseArtifact",
-  displayName: "Release Artifact",
-  pluralDisplayName: "Release Artifacts",
-  description: "A versioned build artifact (WASM, JS bundle, or native binary) produced by the Watashi release pipeline.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    artifactName: str(),
-    artifactFormat: str(),
-    versionTag: str(),
-    isPublished: bool(),
-    publishedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    establishedAt: ts(),
+    probeCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,21 +211,53 @@ export const objPeerDiscoveryRecord = defineObject({
   apiName: "PeerDiscoveryRecord",
   displayName: "Peer Discovery Record",
   pluralDisplayName: "Peer Discovery Records",
-  description: "A record of a discovered peer on the local network or via relay advertisement.",
+  description: "A record of a discovered peer on the Watashi network, including trust state and discovery method.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    peerDid: str(),
+    peerId: str(),
     discoveryMethod: str(),
-    signalStrengthDbm: dbl(),
     isTrusted: bool(),
-    discoveredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    firstSeenAt: ts(),
+    lastSeenAt: ts(),
+    signalStrengthDbm: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objReleaseArtifact = defineObject({
+  apiName: "ReleaseArtifact",
+  displayName: "Release Artifact",
+  pluralDisplayName: "Release Artifacts",
+  description: "A published release artifact (WASM, native binary, or app bundle) with provenance and publication metadata.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    artifactName: str(),
+    version: str(),
+    publishedAt: ts(),
+    isPublic: bool(),
+    provenanceDigest: str(),
+    publicationDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,58 +267,60 @@ export const objKotobaRegistryEntry = defineObject({
   apiName: "KotobaRegistryEntry",
   displayName: "Kotoba Registry Entry",
   pluralDisplayName: "Kotoba Registry Entrys",
-  description: "An entry in the Kotoba S-form registry mapping domain concepts to ontology classes.",
+  description: "A registered Kotoba S-form concept in the Watashi ontology registry, used for domain governance and invariant enforcement.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     conceptName: str(),
-    className: str(),
-    registryVersion: str(),
-    isActive: bool(),
+    roleDescription: str(),
+    invariantText: str(),
+    isRegistered: bool(),
     registeredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objNativeHostBuild = defineObject({
-  apiName: "NativeHostBuild",
-  displayName: "Native Host Build",
-  pluralDisplayName: "Native Host Builds",
-  description: "A build of the Watashi native host binary targeting a specific platform and architecture.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    targetPlatform: str(),
-    buildNumber: int(),
-    sbomHash: str(),
-    isEnterprise: bool(),
-    builtAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
+export const linkHostBuildsRelayNode = defineLink({
+  apiName: "hostBuildsRelayNode",
+  one: {
+    object: objNativeHostBuild,
+    metadata: {
+      apiName: "relayNodes",
+      displayName: "relayNodes",
+      pluralDisplayName: "relayNodes",
+      visibility: "NORMAL",
+    },
   },
+  toMany: {
+    object: objRelayNode,
+    metadata: {
+      apiName: "hostBuilds",
+      displayName: "hostBuilds",
+      pluralDisplayName: "hostBuilds",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkRoutesThroughChannel = defineLink({
-  apiName: "routesThroughChannel",
+export const linkRelayNodeTransportChannel = defineLink({
+  apiName: "relayNodeTransportChannel",
   one: {
     object: objRelayNode,
     metadata: {
-      apiName: "channels",
-      displayName: "channels",
-      pluralDisplayName: "channels",
+      apiName: "transportChannels",
+      displayName: "transportChannels",
+      pluralDisplayName: "transportChannels",
       visibility: "NORMAL",
     },
   },
@@ -247,60 +336,60 @@ export const linkRoutesThroughChannel = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDiscoveredPeer = defineLink({
-  apiName: "discoveredPeer",
+export const linkPeerDiscoveryTransportChannel = defineLink({
+  apiName: "peerDiscoveryTransportChannel",
   one: {
-    object: objRelayNode,
-    metadata: {
-      apiName: "discoveredPeers",
-      displayName: "discoveredPeers",
-      pluralDisplayName: "discoveredPeers",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objPeerDiscoveryRecord,
     metadata: {
-      apiName: "relayNode",
-      displayName: "relayNode",
-      pluralDisplayName: "relayNode",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkPublishesArtifact = defineLink({
-  apiName: "publishesArtifact",
-  one: {
-    object: objNativeHostBuild,
-    metadata: {
-      apiName: "artifacts",
-      displayName: "artifacts",
-      pluralDisplayName: "artifacts",
+      apiName: "transportChannels",
+      displayName: "transportChannels",
+      pluralDisplayName: "transportChannels",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objReleaseArtifact,
+    object: objTransportChannel,
     metadata: {
-      apiName: "nativeHostBuild",
-      displayName: "nativeHostBuild",
-      pluralDisplayName: "nativeHostBuild",
+      apiName: "peerDiscoveryRecord",
+      displayName: "peerDiscoveryRecord",
+      pluralDisplayName: "peerDiscoveryRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRegistersConcept = defineLink({
-  apiName: "registersConcept",
+export const linkReleaseArtifactNativeHostBuild = defineLink({
+  apiName: "releaseArtifactNativeHostBuild",
+  one: {
+    object: objReleaseArtifact,
+    metadata: {
+      apiName: "nativeHostBuilds",
+      displayName: "nativeHostBuilds",
+      pluralDisplayName: "nativeHostBuilds",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objNativeHostBuild,
+    metadata: {
+      apiName: "releaseArtifact",
+      displayName: "releaseArtifact",
+      pluralDisplayName: "releaseArtifact",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkKotobaRegistryEntryReleaseArtifact = defineLink({
+  apiName: "kotobaRegistryEntryReleaseArtifact",
   one: {
     object: objKotobaRegistryEntry,
     metadata: {
-      apiName: "registeredArtifacts",
-      displayName: "registeredArtifacts",
-      pluralDisplayName: "registeredArtifacts",
+      apiName: "releaseArtifacts",
+      displayName: "releaseArtifacts",
+      pluralDisplayName: "releaseArtifacts",
       visibility: "NORMAL",
     },
   },
@@ -316,40 +405,63 @@ export const linkRegistersConcept = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkConnectsToPeer = defineLink({
-  apiName: "connectsToPeer",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "watashiRelayNetworkToRepositoryAnchor",
   one: {
-    object: objTransportChannel,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "connectedPeers",
-      displayName: "connectedPeers",
-      pluralDisplayName: "connectedPeers",
+      apiName: "watashiRelayNetworkGovernedRecords",
+      displayName: "watashiRelayNetworkGovernedRecords",
+      pluralDisplayName: "watashiRelayNetworkGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objPeerDiscoveryRecord,
+    object: objNativeHostBuild,
     metadata: {
-      apiName: "transportChannel",
-      displayName: "transportChannel",
-      pluralDisplayName: "transportChannel",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const actionPromoteRelayNode = defineCreateObjectAction({
-  objectType: objRelayNode,
-  apiName: "promote-relay-node",
-  displayName: "Promote Relay Node",
-  description: "Marks a relay node as operational and begins accepting peer connections.",
+export const linkToCanonicalParent = defineLink({
+  apiName: "watashiRelayNetworkToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "watashiRelayNetworkDomainItems",
+      displayName: "watashiRelayNetworkDomainItems",
+      pluralDisplayName: "watashiRelayNetworkDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objNativeHostBuild,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionProbeTransportChannel = defineCreateObjectAction({
+  objectType: objTransportChannel,
+  apiName: "probe-transport-channel",
+  displayName: "Probe Transport Channel",
+  description: "Initiates a latency and bandwidth probe on an active transport channel, updating latencyMs, bandwidthKbps, and probeCount.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    nodeLabel: reqStr(),
-    relayUrl: reqStr(),
-    regionCode: reqStr(),
+    channelMode: reqStr(),
+    latencyMs: reqDbl(),
+    bandwidthKbps: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -358,17 +470,17 @@ export const actionPromoteRelayNode = defineCreateObjectAction({
   },
 });
 
-export const actionProbeTransportChannel = defineCreateObjectAction({
-  objectType: objTransportChannel,
-  apiName: "probe-transport-channel",
-  displayName: "Probe Transport Channel",
-  description: "Initiates a connectivity probe against the transport channel and updates latency and bandwidth metrics.",
+export const actionPromoteRelayNode = defineCreateObjectAction({
+  objectType: objRelayNode,
+  apiName: "promote-relay-node",
+  displayName: "Promote Relay Node",
+  description: "Promotes a relay node to operational status, setting isOperational to true and recording the promotion timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    channelMode: reqStr(),
-    bandwidthKbps: reqInt(),
-    latencyMs: reqDbl(),
+    nodeId: reqStr(),
+    relayUrl: reqStr(),
+    capacity: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -381,32 +493,13 @@ export const actionPublishReleaseArtifact = defineCreateObjectAction({
   objectType: objReleaseArtifact,
   apiName: "publish-release-artifact",
   displayName: "Publish Release Artifact",
-  description: "Publishes a release artifact to the registry and records the publication timestamp.",
+  description: "Publishes a release artifact by computing provenance and publication digests and setting isPublic and publishedAt.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     artifactName: reqStr(),
-    artifactFormat: reqStr(),
-    versionTag: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionTrustDiscoveredPeer = defineCreateObjectAction({
-  objectType: objPeerDiscoveryRecord,
-  apiName: "trust-discovered-peer",
-  displayName: "Trust Discovered Peer",
-  description: "Marks a discovered peer as trusted for automatic channel establishment.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    peerDid: reqStr(),
-    discoveryMethod: reqStr(),
-    signalStrengthDbm: reqDbl(),
+    version: reqStr(),
+    publishedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -419,13 +512,13 @@ export const actionRegisterKotobaConcept = defineCreateObjectAction({
   objectType: objKotobaRegistryEntry,
   apiName: "register-kotoba-concept",
   displayName: "Register Kotoba Concept",
-  description: "Adds a new Kotoba S-form concept mapping to the registry.",
+  description: "Registers a new Kotoba S-form concept in the ontology registry, setting isRegistered to true and recording registeredAt.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     conceptName: reqStr(),
-    className: reqStr(),
-    registryVersion: reqStr(),
+    roleDescription: reqStr(),
+    invariantText: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -438,13 +531,32 @@ export const actionSignNativeHostBuild = defineCreateObjectAction({
   objectType: objNativeHostBuild,
   apiName: "sign-native-host-build",
   displayName: "Sign Native Host Build",
-  description: "Applies enterprise code-signing to a native host build and updates the SBOM hash.",
+  description: "Applies a cryptographic signature to a native host build artifact, setting isSigned to true and computing the validationDigest.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    targetPlatform: reqStr(),
-    buildNumber: reqInt(),
-    sbomHash: reqStr(),
+    buildId: reqStr(),
+    targetTriple: reqStr(),
+    buildTimestamp: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionTrustDiscoveredPeer = defineCreateObjectAction({
+  objectType: objPeerDiscoveryRecord,
+  apiName: "trust-discovered-peer",
+  displayName: "Trust Discovered Peer",
+  description: "Marks a discovered peer as trusted, setting isTrusted to true and recording the trust decision.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    peerId: reqStr(),
+    discoveryMethod: reqStr(),
+    isTrusted: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

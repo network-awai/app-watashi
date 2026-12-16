@@ -15,7 +15,13 @@ export namespace probeTransportChannel {
       displayName: 'BandwidthKbps';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     channelMode: {
       displayName: 'ChannelMode';
@@ -41,6 +47,12 @@ export namespace probeTransportChannel {
       nullable: false;
       type: 'string';
     };
+    establishedAt: {
+      displayName: 'EstablishedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -59,17 +71,29 @@ export namespace probeTransportChannel {
       nullable: true;
       type: 'boolean';
     };
-    lastProbedAt: {
-      displayName: 'LastProbedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     latencyMs: {
       displayName: 'LatencyMs';
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    probeCount: {
+      displayName: 'ProbeCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +110,12 @@ export namespace probeTransportChannel {
   };
 
   /**
-   * Initiates a connectivity probe against the transport channel and updates latency and bandwidth metrics.
+   * Initiates a latency and bandwidth probe on an active transport channel, updating latencyMs, bandwidthKbps, and probeCount.
    */
   export interface Params {
-    readonly bandwidthKbps: ActionParam.PrimitiveType<'integer'>;
+    readonly bandwidthKbps: ActionParam.PrimitiveType<'double'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly channelMode: ActionParam.PrimitiveType<'string'>;
 
@@ -99,15 +125,21 @@ export namespace probeTransportChannel {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
+    readonly establishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastProbedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly latencyMs: ActionParam.PrimitiveType<'double'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly probeCount?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace probeTransportChannel {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates a connectivity probe against the transport channel and updates latency and bandwidth metrics.
+     * Initiates a latency and bandwidth probe on an active transport channel, updating latencyMs, bandwidthKbps, and probeCount.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: probeTransportChannel.Params,
@@ -132,29 +164,33 @@ export namespace probeTransportChannel {
 }
 
 /**
- * Initiates a connectivity probe against the transport channel and updates latency and bandwidth metrics.
+ * Initiates a latency and bandwidth probe on an active transport channel, updating latencyMs, bandwidthKbps, and probeCount.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} bandwidthKbps
+ * @param {ActionParam.PrimitiveType<"double">} bandwidthKbps
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} channelMode
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [establishedAt]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastProbedAt]
  * @param {ActionParam.PrimitiveType<"double">} latencyMs
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [probeCount]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface probeTransportChannel extends ActionDefinition<probeTransportChannel.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'probeTransportChannel';
-    description: 'Initiates a connectivity probe against the transport channel and updates latency and bandwidth metrics.';
+    description: 'Initiates a latency and bandwidth probe on an active transport channel, updating latencyMs, bandwidthKbps, and probeCount.';
     displayName: 'Probe Transport Channel';
     modifiedEntities: {
       TransportChannel: {

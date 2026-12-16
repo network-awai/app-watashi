@@ -6,117 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "network-awai/app-watashi")
   (:iri-base "https://itonami.cloud/ns/watashi-relay-network#")
-
-  (class :watashi-relay-network/RelayNode
-    (:extends [:kotoba/Resource])
-    (:implements [:watashi-relay-network/DomainGovernedArtifact])
-    (:primary-key :watashi-relay-network/entityId)
-    (:required [:watashi-relay-network/entityId :watashi-relay-network/nodeLabel :watashi-relay-network/relayUrl :watashi-relay-network/regionCode :watashi-relay-network/isOperational :watashi-relay-network/lastHeartbeat])
-    (:invariant "A RelayNode must have a valid relayUrl and must not be marked operational without a recent heartbeat.")
-    (:meaning "InfrastructureNode"))
-
-  (class :watashi-relay-network/TransportChannel
-    (:extends [:kotoba/Resource])
-    (:implements [:watashi-relay-network/DomainGovernedArtifact])
-    (:primary-key :watashi-relay-network/entityId)
-    (:required [:watashi-relay-network/entityId :watashi-relay-network/channelMode :watashi-relay-network/bandwidthKbps :watashi-relay-network/latencyMs :watashi-relay-network/isActive :watashi-relay-network/lastProbedAt])
-    (:invariant "A TransportChannel must specify exactly one channelMode and must have a non-null lastProbedAt before activation.")
-    (:meaning "CommunicationLink"))
-
-  (class :watashi-relay-network/ReleaseArtifact
-    (:extends [:kotoba/Resource])
-    (:implements [:watashi-relay-network/DomainGovernedArtifact])
-    (:primary-key :watashi-relay-network/entityId)
-    (:required [:watashi-relay-network/entityId :watashi-relay-network/artifactName :watashi-relay-network/artifactFormat :watashi-relay-network/versionTag :watashi-relay-network/isPublished :watashi-relay-network/publishedAt])
-    (:invariant "A ReleaseArtifact cannot be marked published unless it has a valid versionTag and artifactFormat.")
-    (:meaning "VersionedDeliverable"))
-
-  (class :watashi-relay-network/PeerDiscoveryRecord
-    (:extends [:kotoba/Resource])
-    (:implements [:watashi-relay-network/DomainGovernedArtifact])
-    (:primary-key :watashi-relay-network/entityId)
-    (:required [:watashi-relay-network/entityId :watashi-relay-network/peerDid :watashi-relay-network/discoveryMethod :watashi-relay-network/signalStrengthDbm :watashi-relay-network/isTrusted :watashi-relay-network/discoveredAt])
-    (:invariant "A PeerDiscoveryRecord must have a non-empty peerDid and a valid discoveryMethod before being trusted.")
-    (:meaning "NetworkPeer"))
-
-  (class :watashi-relay-network/KotobaRegistryEntry
-    (:extends [:kotoba/Resource])
-    (:implements [:watashi-relay-network/DomainGovernedArtifact])
-    (:primary-key :watashi-relay-network/entityId)
-    (:required [:watashi-relay-network/entityId :watashi-relay-network/conceptName :watashi-relay-network/className :watashi-relay-network/registryVersion :watashi-relay-network/isActive :watashi-relay-network/registeredAt])
-    (:invariant "A KotobaRegistryEntry must map to a valid className and must not be active without a registeredAt timestamp.")
-    (:meaning "OntologyMapping"))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :watashi-relay-network/NativeHostBuild
     (:extends [:kotoba/Resource])
-    (:implements [:watashi-relay-network/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :watashi-relay-network/entityId)
-    (:required [:watashi-relay-network/entityId :watashi-relay-network/targetPlatform :watashi-relay-network/buildNumber :watashi-relay-network/sbomHash :watashi-relay-network/isEnterprise :watashi-relay-network/builtAt])
-    (:invariant "A NativeHostBuild must have a valid targetPlatform and sbomHash before enterprise signing.")
-    (:meaning "PlatformBinary"))
+    (:required [:watashi-relay-network/entityId :watashi-relay-network/buildId :watashi-relay-network/targetTriple :watashi-relay-network/buildTimestamp :watashi-relay-network/isSigned :watashi-relay-network/sbomDigest])
+    (:invariant "egressPermitted must be explicitly set and audited before any transport channel is established.")
+    (:meaning "Governance invariant enforcing Green-Cross ADR-2608130100 egress policy on all network-facing artifacts."))
 
-  (relation :watashi-relay-network/routesThroughChannel
+  (class :watashi-relay-network/RelayNode
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :watashi-relay-network/entityId)
+    (:required [:watashi-relay-network/entityId :watashi-relay-network/nodeId :watashi-relay-network/relayUrl :watashi-relay-network/capacity :watashi-relay-network/isOperational :watashi-relay-network/lastHeartbeat :watashi-relay-network/regionCode])
+    (:invariant "validationDigest must match the artifact's content hash before execution mode promotion.")
+    (:meaning "Links VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE execution modes via a shared digest."))
+
+  (class :watashi-relay-network/TransportChannel
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :watashi-relay-network/entityId)
+    (:required [:watashi-relay-network/entityId :watashi-relay-network/channelMode :watashi-relay-network/latencyMs :watashi-relay-network/bandwidthKbps :watashi-relay-network/isActive :watashi-relay-network/establishedAt :watashi-relay-network/probeCount])
+    (:invariant "isTrusted can only transition from false to true via the trust-discovered-peer action.")
+    (:meaning "Encapsulates the trust lifecycle of a discovered peer from first observation to explicit trust."))
+
+  (class :watashi-relay-network/PeerDiscoveryRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :watashi-relay-network/entityId)
+    (:required [:watashi-relay-network/entityId :watashi-relay-network/peerId :watashi-relay-network/discoveryMethod :watashi-relay-network/isTrusted :watashi-relay-network/firstSeenAt :watashi-relay-network/lastSeenAt :watashi-relay-network/signalStrengthDbm])
+    (:invariant "isOperational must be false if lastHeartbeat exceeds the configured staleness threshold.")
+    (:meaning "Governs the operational state of relay nodes, ensuring heartbeat freshness and capacity tracking."))
+
+  (class :watashi-relay-network/ReleaseArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :watashi-relay-network/entityId)
+    (:required [:watashi-relay-network/entityId :watashi-relay-network/artifactName :watashi-relay-network/version :watashi-relay-network/publishedAt :watashi-relay-network/isPublic :watashi-relay-network/provenanceDigest :watashi-relay-network/publicationDigest])
+    (:invariant "provenanceDigest and publicationDigest must both be non-null before isPublic is set to true.")
+    (:meaning "Ensures every release artifact carries a verifiable provenance and publication digest chain."))
+
+  (class :watashi-relay-network/KotobaRegistryEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :watashi-relay-network/entityId)
+    (:required [:watashi-relay-network/entityId :watashi-relay-network/conceptName :watashi-relay-network/roleDescription :watashi-relay-network/invariantText :watashi-relay-network/isRegistered :watashi-relay-network/registeredAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A registered Kotoba S-form concept in the Watashi ontology registry, used for domain governance and invariant enforcement."))
+
+  (relation :watashi-relay-network/hostBuildsRelayNode
+    (:from :watashi-relay-network/NativeHostBuild)
+    (:to :watashi-relay-network/RelayNode)
+    (:foreign-key :watashi-relay-network/entityId))
+
+  (relation :watashi-relay-network/relayNodeTransportChannel
     (:from :watashi-relay-network/RelayNode)
     (:to :watashi-relay-network/TransportChannel)
     (:foreign-key :watashi-relay-network/entityId))
 
-  (relation :watashi-relay-network/discoveredPeer
-    (:from :watashi-relay-network/RelayNode)
-    (:to :watashi-relay-network/PeerDiscoveryRecord)
+  (relation :watashi-relay-network/peerDiscoveryTransportChannel
+    (:from :watashi-relay-network/PeerDiscoveryRecord)
+    (:to :watashi-relay-network/TransportChannel)
     (:foreign-key :watashi-relay-network/entityId))
 
-  (relation :watashi-relay-network/publishesArtifact
-    (:from :watashi-relay-network/NativeHostBuild)
-    (:to :watashi-relay-network/ReleaseArtifact)
+  (relation :watashi-relay-network/releaseArtifactNativeHostBuild
+    (:from :watashi-relay-network/ReleaseArtifact)
+    (:to :watashi-relay-network/NativeHostBuild)
     (:foreign-key :watashi-relay-network/entityId))
 
-  (relation :watashi-relay-network/registersConcept
+  (relation :watashi-relay-network/kotobaRegistryEntryReleaseArtifact
     (:from :watashi-relay-network/KotobaRegistryEntry)
     (:to :watashi-relay-network/ReleaseArtifact)
     (:foreign-key :watashi-relay-network/entityId))
 
-  (relation :watashi-relay-network/connectsToPeer
-    (:from :watashi-relay-network/TransportChannel)
-    (:to :watashi-relay-network/PeerDiscoveryRecord)
-    (:foreign-key :watashi-relay-network/entityId))
+  (cross-relation :watashi-relay-network/watashiRelayNetworkToRepositoryAnchor
+    (:from :watashi-relay-network/NativeHostBuild)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :watashi-relay-network/repositoryAnchorId))
 
-  (action :watashi-relay-network/promote-relay-node
-    (:target :watashi-relay-network/RelayNode)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Marks a relay node as operational and begins accepting peer connections."))
+  (cross-relation :watashi-relay-network/watashiRelayNetworkToCanonicalParent
+    (:from :watashi-relay-network/NativeHostBuild)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :watashi-relay-network/canonicalTargetId))
 
   (action :watashi-relay-network/probe-transport-channel
     (:target :watashi-relay-network/TransportChannel)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiates a connectivity probe against the transport channel and updates latency and bandwidth metrics."))
+    (:meaning "Initiates a latency and bandwidth probe on an active transport channel, updating latencyMs, bandwidthKbps, and probeCount."))
+
+  (action :watashi-relay-network/promote-relay-node
+    (:target :watashi-relay-network/RelayNode)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Promotes a relay node to operational status, setting isOperational to true and recording the promotion timestamp."))
 
   (action :watashi-relay-network/publish-release-artifact
     (:target :watashi-relay-network/ReleaseArtifact)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Publishes a release artifact to the registry and records the publication timestamp."))
-
-  (action :watashi-relay-network/trust-discovered-peer
-    (:target :watashi-relay-network/PeerDiscoveryRecord)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Marks a discovered peer as trusted for automatic channel establishment."))
+    (:meaning "Publishes a release artifact by computing provenance and publication digests and setting isPublic and publishedAt."))
 
   (action :watashi-relay-network/register-kotoba-concept
     (:target :watashi-relay-network/KotobaRegistryEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Adds a new Kotoba S-form concept mapping to the registry."))
+    (:meaning "Registers a new Kotoba S-form concept in the ontology registry, setting isRegistered to true and recording registeredAt."))
 
   (action :watashi-relay-network/sign-native-host-build
     (:target :watashi-relay-network/NativeHostBuild)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Applies enterprise code-signing to a native host build and updates the SBOM hash."))
+    (:meaning "Applies a cryptographic signature to a native host build artifact, setting isSigned to true and computing the validationDigest."))
+
+  (action :watashi-relay-network/trust-discovered-peer
+    (:target :watashi-relay-network/PeerDiscoveryRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a discovered peer as trusted, setting isTrusted to true and recording the trust decision."))
 
 )
