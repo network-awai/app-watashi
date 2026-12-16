@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerKotobaConcept {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    className: {
-      displayName: 'ClassName';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     conceptName: {
@@ -53,11 +53,23 @@ export namespace registerKotobaConcept {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    invariantText: {
+      displayName: 'InvariantText';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    isRegistered: {
+      displayName: 'IsRegistered';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     registeredAt: {
       displayName: 'RegisteredAt';
@@ -65,8 +77,14 @@ export namespace registerKotobaConcept {
       nullable: true;
       type: 'timestamp';
     };
-    registryVersion: {
-      displayName: 'RegistryVersion';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    roleDescription: {
+      displayName: 'RoleDescription';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,10 +104,10 @@ export namespace registerKotobaConcept {
   };
 
   /**
-   * Adds a new Kotoba S-form concept mapping to the registry.
+   * Registers a new Kotoba S-form concept in the ontology registry, setting isRegistered to true and recording registeredAt.
    */
   export interface Params {
-    readonly className: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly conceptName: ActionParam.PrimitiveType<'string'>;
 
@@ -103,11 +121,17 @@ export namespace registerKotobaConcept {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly invariantText: ActionParam.PrimitiveType<'string'>;
+
+    readonly isRegistered?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly registryVersion: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly roleDescription: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace registerKotobaConcept {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Adds a new Kotoba S-form concept mapping to the registry.
+     * Registers a new Kotoba S-form concept in the ontology registry, setting isRegistered to true and recording registeredAt.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerKotobaConcept.Params,
@@ -132,29 +156,32 @@ export namespace registerKotobaConcept {
 }
 
 /**
- * Adds a new Kotoba S-form concept mapping to the registry.
+ * Registers a new Kotoba S-form concept in the ontology registry, setting isRegistered to true and recording registeredAt.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} className
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} conceptName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} invariantText
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRegistered]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
- * @param {ActionParam.PrimitiveType<"string">} registryVersion
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} roleDescription
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerKotobaConcept extends ActionDefinition<registerKotobaConcept.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerKotobaConcept';
-    description: 'Adds a new Kotoba S-form concept mapping to the registry.';
+    description: 'Registers a new Kotoba S-form concept in the ontology registry, setting isRegistered to true and recording registeredAt.';
     displayName: 'Register Kotoba Concept';
     modifiedEntities: {
       KotobaRegistryEntry: {

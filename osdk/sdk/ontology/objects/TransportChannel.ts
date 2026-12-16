@@ -19,20 +19,24 @@ import type {
 export namespace TransportChannel {
   export type PropertyKeys =
     | 'bandwidthKbps'
+    | 'canonicalTargetId'
     | 'channelMode'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'establishedAt'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastProbedAt'
     | 'latencyMs'
+    | 'ontologyVerificationState'
+    | 'probeCount'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly connectedPeers: PeerDiscoveryRecord.ObjectSet;
+    readonly peerDiscoveryRecord: $SingleLinkAccessor<PeerDiscoveryRecord>;
     readonly relayNode: $SingleLinkAccessor<RelayNode>;
   }
 
@@ -42,7 +46,13 @@ export namespace TransportChannel {
      *
      *   display name: 'BandwidthKbps'
      */
-    readonly bandwidthKbps: $PropType['integer'] | undefined;
+    readonly bandwidthKbps: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,6 +80,12 @@ export namespace TransportChannel {
     /**
      *   property status: active
      *
+     *   display name: 'EstablishedAt'
+     */
+    readonly establishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -88,15 +104,27 @@ export namespace TransportChannel {
     /**
      *   property status: active
      *
-     *   display name: 'LastProbedAt'
-     */
-    readonly lastProbedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'LatencyMs'
      */
     readonly latencyMs: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProbeCount'
+     */
+    readonly probeCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +167,7 @@ export interface TransportChannel extends $ObjectTypeDefinition {
     strictProps: TransportChannel.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TransportChannel';
-    description: 'A communication channel between a Watashi host and a relay node, supporting direct TLS, LAN UDP, or relay WSS modes.';
+    description: 'An active transport channel between two peers, supporting direct TLS, LAN UDP, or relay WSS modes.';
     displayName: 'Transport Channel';
     icon: {
       type: 'blueprint';
@@ -148,13 +176,13 @@ export interface TransportChannel extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      connectedPeers: $ObjectMetadata.Link<PeerDiscoveryRecord, true>;
+      peerDiscoveryRecord: $ObjectMetadata.Link<PeerDiscoveryRecord, false>;
       relayNode: $ObjectMetadata.Link<RelayNode, false>;
     };
     pluralDisplayName: '';
@@ -166,7 +194,13 @@ export interface TransportChannel extends $ObjectTypeDefinition {
        *
        *   display name: 'BandwidthKbps'
        */
-      bandwidthKbps: $PropertyDef<'integer', 'nullable', 'single'>;
+      bandwidthKbps: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,6 +228,12 @@ export interface TransportChannel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EstablishedAt'
+       */
+      establishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -212,15 +252,27 @@ export interface TransportChannel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastProbedAt'
-       */
-      lastProbedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'LatencyMs'
        */
       latencyMs: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProbeCount'
+       */
+      probeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

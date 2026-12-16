@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace promoteRelayNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    capacity: {
+      displayName: 'Capacity';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,22 +65,34 @@ export namespace promoteRelayNode {
       nullable: true;
       type: 'timestamp';
     };
-    nodeLabel: {
-      displayName: 'NodeLabel';
+    nodeId: {
+      displayName: 'NodeId';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     regionCode: {
       displayName: 'RegionCode';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     relayUrl: {
       displayName: 'RelayUrl';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,9 +110,13 @@ export namespace promoteRelayNode {
   };
 
   /**
-   * Marks a relay node as operational and begins accepting peer connections.
+   * Promotes a relay node to operational status, setting isOperational to true and recording the promotion timestamp.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly capacity: ActionParam.PrimitiveType<'integer'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -103,11 +131,15 @@ export namespace promoteRelayNode {
 
     readonly lastHeartbeat?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly nodeLabel: ActionParam.PrimitiveType<'string'>;
+    readonly nodeId: ActionParam.PrimitiveType<'string'>;
 
-    readonly regionCode: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly regionCode?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly relayUrl: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace promoteRelayNode {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a relay node as operational and begins accepting peer connections.
+     * Promotes a relay node to operational status, setting isOperational to true and recording the promotion timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: promoteRelayNode.Params,
@@ -132,12 +164,14 @@ export namespace promoteRelayNode {
 }
 
 /**
- * Marks a relay node as operational and begins accepting peer connections.
+ * Promotes a relay node to operational status, setting isOperational to true and recording the promotion timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"integer">} capacity
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -145,16 +179,18 @@ export namespace promoteRelayNode {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isOperational]
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastHeartbeat]
- * @param {ActionParam.PrimitiveType<"string">} nodeLabel
- * @param {ActionParam.PrimitiveType<"string">} regionCode
+ * @param {ActionParam.PrimitiveType<"string">} nodeId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [regionCode]
  * @param {ActionParam.PrimitiveType<"string">} relayUrl
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface promoteRelayNode extends ActionDefinition<promoteRelayNode.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'promoteRelayNode';
-    description: 'Marks a relay node as operational and begins accepting peer connections.';
+    description: 'Promotes a relay node to operational status, setting isOperational to true and recording the promotion timestamp.';
     displayName: 'Promote Relay Node';
     modifiedEntities: {
       RelayNode: {

@@ -2,7 +2,7 @@
   "actionTypes": {
     "probe-transport-channel": {
       "apiName": "probe-transport-channel",
-      "description": "Initiates a connectivity probe against the transport channel and updates latency and bandwidth metrics.",
+      "description": "Initiates a latency and bandwidth probe on an active transport channel, updating latencyMs, bandwidthKbps, and probeCount.",
       "displayName": "Probe Transport Channel",
       "operations": [
         {
@@ -13,11 +13,20 @@
       "parameters": {
         "bandwidthKbps": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
           "displayName": "BandwidthKbps",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "channelMode": {
@@ -54,6 +63,15 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
+          "typeClasses": []
+        },
+        "establishedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EstablishedAt",
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -127,15 +145,6 @@
           "required": false,
           "typeClasses": []
         },
-        "lastProbedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastProbedAt",
-          "required": false,
-          "typeClasses": []
-        },
         "latencyMs": {
           "dataType": {
             "type": "double"
@@ -143,6 +152,33 @@
           "description": "",
           "displayName": "LatencyMs",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "probeCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ProbeCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +205,7 @@
     },
     "promote-relay-node": {
       "apiName": "promote-relay-node",
-      "description": "Marks a relay node as operational and begins accepting peer connections.",
+      "description": "Promotes a relay node to operational status, setting isOperational to true and recording the promotion timestamp.",
       "displayName": "Promote Relay Node",
       "operations": [
         {
@@ -178,6 +214,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "capacity": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Capacity",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -285,13 +339,22 @@
           "required": false,
           "typeClasses": []
         },
-        "nodeLabel": {
+        "nodeId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "NodeLabel",
+          "displayName": "NodeId",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "regionCode": {
@@ -300,7 +363,7 @@
           },
           "description": "",
           "displayName": "RegionCode",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "relayUrl": {
@@ -310,6 +373,15 @@
           "description": "",
           "displayName": "RelayUrl",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +408,7 @@
     },
     "publish-release-artifact": {
       "apiName": "publish-release-artifact",
-      "description": "Publishes a release artifact to the registry and records the publication timestamp.",
+      "description": "Publishes a release artifact by computing provenance and publication digests and setting isPublic and publishedAt.",
       "displayName": "Publish Release Artifact",
       "operations": [
         {
@@ -345,15 +417,6 @@
         }
       ],
       "parameters": {
-        "artifactFormat": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ArtifactFormat",
-          "required": true,
-          "typeClasses": []
-        },
         "artifactName": {
           "dataType": {
             "type": "string"
@@ -361,6 +424,15 @@
           "description": "",
           "displayName": "ArtifactName",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -452,12 +524,39 @@
             }
           }
         },
-        "isPublished": {
+        "isPublic": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsPublished",
+          "displayName": "IsPublic",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "provenanceDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProvenanceDigest",
+          "required": false,
+          "typeClasses": []
+        },
+        "publicationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublicationDigest",
           "required": false,
           "typeClasses": []
         },
@@ -467,6 +566,15 @@
           },
           "description": "",
           "displayName": "PublishedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -488,12 +596,12 @@
           "required": true,
           "typeClasses": []
         },
-        "versionTag": {
+        "version": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "VersionTag",
+          "displayName": "Version",
           "required": true,
           "typeClasses": []
         }
@@ -503,7 +611,7 @@
     },
     "register-kotoba-concept": {
       "apiName": "register-kotoba-concept",
-      "description": "Adds a new Kotoba S-form concept mapping to the registry.",
+      "description": "Registers a new Kotoba S-form concept in the ontology registry, setting isRegistered to true and recording registeredAt.",
       "displayName": "Register Kotoba Concept",
       "operations": [
         {
@@ -512,13 +620,13 @@
         }
       ],
       "parameters": {
-        "className": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ClassName",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "conceptName": {
@@ -619,12 +727,30 @@
             }
           }
         },
-        "isActive": {
+        "invariantText": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "InvariantText",
+          "required": true,
+          "typeClasses": []
+        },
+        "isRegistered": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsRegistered",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -637,12 +763,21 @@
           "required": false,
           "typeClasses": []
         },
-        "registryVersion": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegistryVersion",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "roleDescription": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RoleDescription",
           "required": true,
           "typeClasses": []
         },
@@ -670,7 +805,7 @@
     },
     "sign-native-host-build": {
       "apiName": "sign-native-host-build",
-      "description": "Applies enterprise code-signing to a native host build and updates the SBOM hash.",
+      "description": "Applies a cryptographic signature to a native host build artifact, setting isSigned to true and computing the validationDigest.",
       "displayName": "Sign Native Host Build",
       "operations": [
         {
@@ -679,21 +814,30 @@
         }
       ],
       "parameters": {
-        "buildNumber": {
+        "buildId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "BuildNumber",
+          "displayName": "BuildId",
           "required": true,
           "typeClasses": []
         },
-        "builtAt": {
+        "buildTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "BuiltAt",
+          "displayName": "BuildTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -786,30 +930,48 @@
             }
           }
         },
-        "isEnterprise": {
+        "isSigned": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsEnterprise",
+          "displayName": "IsSigned",
           "required": false,
           "typeClasses": []
         },
-        "sbomHash": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SbomHash",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "targetPlatform": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetPlatform",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sbomDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SbomDigest",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetTriple": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetTriple",
           "required": true,
           "typeClasses": []
         },
@@ -837,7 +999,7 @@
     },
     "trust-discovered-peer": {
       "apiName": "trust-discovered-peer",
-      "description": "Marks a discovered peer as trusted for automatic channel establishment.",
+      "description": "Marks a discovered peer as trusted, setting isTrusted to true and recording the trust decision.",
       "displayName": "Trust Discovered Peer",
       "operations": [
         {
@@ -846,6 +1008,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -853,15 +1024,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "discoveredAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DiscoveredAt",
-          "required": false,
           "typeClasses": []
         },
         "discoveryMethod": {
@@ -918,6 +1080,15 @@
             }
           }
         },
+        "firstSeenAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "FirstSeenAt",
+          "required": false,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -959,16 +1130,43 @@
           },
           "description": "",
           "displayName": "IsTrusted",
+          "required": true,
+          "typeClasses": []
+        },
+        "lastSeenAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastSeenAt",
           "required": false,
           "typeClasses": []
         },
-        "peerDid": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PeerDid",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "peerId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PeerId",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "signalStrengthDbm": {
@@ -977,7 +1175,7 @@
           },
           "description": "",
           "displayName": "SignalStrengthDbm",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -1005,117 +1203,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-watashi under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "KotobaRegistryEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1124,10 +1314,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "registeredArtifacts",
+          "apiName": "releaseArtifacts",
           "cardinality": "MANY",
-          "displayName": "registeredArtifacts",
-          "linkTypeRid": "ri.KotobaRegistryEntry.registers-concept.ReleaseArtifact",
+          "displayName": "releaseArtifacts",
+          "linkTypeRid": "ri.KotobaRegistryEntry.kotoba-registry-entry-release-artifact.ReleaseArtifact",
           "objectTypeApiName": "ReleaseArtifact",
           "status": "ACTIVE"
         }
@@ -1136,7 +1326,7 @@
         "aliases": [],
         "apiName": "KotobaRegistryEntry",
         "datasources": [],
-        "description": "An entry in the Kotoba S-form registry mapping domain concepts to ontology classes.",
+        "description": "A registered Kotoba S-form concept in the Watashi ontology registry, used for domain governance and invariant enforcement.",
         "displayName": "Kotoba Registry Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1146,12 +1336,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "className": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ClassName",
-            "rid": "ri.KotobaRegistryEntry.className",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotobaRegistryEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1230,12 +1420,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "invariantText": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "InvariantText",
+            "rid": "ri.KotobaRegistryEntry.invariantText",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isRegistered": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.KotobaRegistryEntry.isActive",
+            "displayName": "IsRegistered",
+            "rid": "ri.KotobaRegistryEntry.isRegistered",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotobaRegistryEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1254,12 +1468,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registryVersion": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegistryVersion",
-            "rid": "ri.KotobaRegistryEntry.registryVersion",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotobaRegistryEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "roleDescription": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RoleDescription",
+            "rid": "ri.KotobaRegistryEntry.roleDescription",
             "status": {
               "type": "active"
             },
@@ -1300,7 +1526,7 @@
     "NativeHostBuild": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1309,11 +1535,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "artifacts",
+          "apiName": "relayNodes",
           "cardinality": "MANY",
-          "displayName": "artifacts",
-          "linkTypeRid": "ri.NativeHostBuild.publishes-artifact.ReleaseArtifact",
+          "displayName": "relayNodes",
+          "linkTypeRid": "ri.NativeHostBuild.host-builds-relay-node.RelayNode",
+          "objectTypeApiName": "RelayNode",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "releaseArtifact",
+          "cardinality": "ONE",
+          "displayName": "releaseArtifact",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ReleaseArtifact.release-artifact-native-host-build.NativeHostBuild",
           "objectTypeApiName": "ReleaseArtifact",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.watashi-relay-network-to-repository-anchor.NativeHostBuild",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.watashi-relay-network-to-canonical-parent.NativeHostBuild",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1321,7 +1574,7 @@
         "aliases": [],
         "apiName": "NativeHostBuild",
         "datasources": [],
-        "description": "A build of the Watashi native host binary targeting a specific platform and architecture.",
+        "description": "A signed Rust/WASM native host build artifact produced by the watashi-host crate, tracked through its build pipeline and provenance chain.",
         "displayName": "Native Host Build",
         "icon": {
           "color": "#2D72D2",
@@ -1331,24 +1584,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "buildNumber": {
+          "buildId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "BuildNumber",
-            "rid": "ri.NativeHostBuild.buildNumber",
+            "displayName": "BuildId",
+            "rid": "ri.NativeHostBuild.buildId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "builtAt": {
+          "buildTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "BuiltAt",
-            "rid": "ri.NativeHostBuild.builtAt",
+            "displayName": "BuildTimestamp",
+            "rid": "ri.NativeHostBuild.buildTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.NativeHostBuild.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1415,36 +1680,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEnterprise": {
+          "isSigned": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsEnterprise",
-            "rid": "ri.NativeHostBuild.isEnterprise",
+            "displayName": "IsSigned",
+            "rid": "ri.NativeHostBuild.isSigned",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sbomHash": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SbomHash",
-            "rid": "ri.NativeHostBuild.sbomHash",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.NativeHostBuild.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetPlatform": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetPlatform",
-            "rid": "ri.NativeHostBuild.targetPlatform",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.NativeHostBuild.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sbomDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SbomDigest",
+            "rid": "ri.NativeHostBuild.sbomDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetTriple": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetTriple",
+            "rid": "ri.NativeHostBuild.targetTriple",
             "status": {
               "type": "active"
             },
@@ -1485,7 +1774,7 @@
     "PeerDiscoveryRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1494,20 +1783,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "relayNode",
-          "cardinality": "ONE",
-          "displayName": "relayNode",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RelayNode.discovered-peer.PeerDiscoveryRecord",
-          "objectTypeApiName": "RelayNode",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "transportChannel",
-          "cardinality": "ONE",
-          "displayName": "transportChannel",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TransportChannel.connects-to-peer.PeerDiscoveryRecord",
+          "apiName": "transportChannels",
+          "cardinality": "MANY",
+          "displayName": "transportChannels",
+          "linkTypeRid": "ri.PeerDiscoveryRecord.peer-discovery-transport-channel.TransportChannel",
           "objectTypeApiName": "TransportChannel",
           "status": "ACTIVE"
         }
@@ -1516,7 +1795,7 @@
         "aliases": [],
         "apiName": "PeerDiscoveryRecord",
         "datasources": [],
-        "description": "A record of a discovered peer on the local network or via relay advertisement.",
+        "description": "A record of a discovered peer on the Watashi network, including trust state and discovery method.",
         "displayName": "Peer Discovery Record",
         "icon": {
           "color": "#2D72D2",
@@ -1526,24 +1805,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.PeerDiscoveryRecord.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PeerDiscoveryRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "discoveredAt": {
+          "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "DiscoveredAt",
-            "rid": "ri.PeerDiscoveryRecord.discoveredAt",
+            "displayName": "CreatedAt",
+            "rid": "ri.PeerDiscoveryRecord.createdAt",
             "status": {
               "type": "active"
             },
@@ -1598,6 +1877,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "firstSeenAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "FirstSeenAt",
+            "rid": "ri.PeerDiscoveryRecord.firstSeenAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1622,12 +1913,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "peerDid": {
+          "lastSeenAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastSeenAt",
+            "rid": "ri.PeerDiscoveryRecord.lastSeenAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PeerDid",
-            "rid": "ri.PeerDiscoveryRecord.peerDid",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PeerDiscoveryRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "peerId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PeerId",
+            "rid": "ri.PeerDiscoveryRecord.peerId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PeerDiscoveryRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1680,7 +2007,7 @@
     "RelayNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1689,19 +2016,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "channels",
-          "cardinality": "MANY",
-          "displayName": "channels",
-          "linkTypeRid": "ri.RelayNode.routes-through-channel.TransportChannel",
-          "objectTypeApiName": "TransportChannel",
+          "apiName": "hostBuilds",
+          "cardinality": "ONE",
+          "displayName": "hostBuilds",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.NativeHostBuild.host-builds-relay-node.RelayNode",
+          "objectTypeApiName": "NativeHostBuild",
           "status": "ACTIVE"
         },
         {
-          "apiName": "discoveredPeers",
+          "apiName": "transportChannels",
           "cardinality": "MANY",
-          "displayName": "discoveredPeers",
-          "linkTypeRid": "ri.RelayNode.discovered-peer.PeerDiscoveryRecord",
-          "objectTypeApiName": "PeerDiscoveryRecord",
+          "displayName": "transportChannels",
+          "linkTypeRid": "ri.RelayNode.relay-node-transport-channel.TransportChannel",
+          "objectTypeApiName": "TransportChannel",
           "status": "ACTIVE"
         }
       ],
@@ -1709,7 +2037,7 @@
         "aliases": [],
         "apiName": "RelayNode",
         "datasources": [],
-        "description": "A relay server instance that routes and forwards ATProto XRPC requests between peers.",
+        "description": "A relay server instance in the Watashi network, managed via Cloudflare Workers or standalone relay processes.",
         "displayName": "Relay Node",
         "icon": {
           "color": "#2D72D2",
@@ -1719,6 +2047,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RelayNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capacity": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Capacity",
+            "rid": "ri.RelayNode.capacity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1803,12 +2155,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nodeLabel": {
+          "nodeId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "NodeLabel",
-            "rid": "ri.RelayNode.nodeLabel",
+            "displayName": "NodeId",
+            "rid": "ri.RelayNode.nodeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RelayNode.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1833,6 +2197,18 @@
             },
             "displayName": "RelayUrl",
             "rid": "ri.RelayNode.relayUrl",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RelayNode.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1873,7 +2249,7 @@
     "ReleaseArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1882,11 +2258,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "nativeHostBuild",
-          "cardinality": "ONE",
-          "displayName": "nativeHostBuild",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.NativeHostBuild.publishes-artifact.ReleaseArtifact",
+          "apiName": "nativeHostBuilds",
+          "cardinality": "MANY",
+          "displayName": "nativeHostBuilds",
+          "linkTypeRid": "ri.ReleaseArtifact.release-artifact-native-host-build.NativeHostBuild",
           "objectTypeApiName": "NativeHostBuild",
           "status": "ACTIVE"
         },
@@ -1895,7 +2270,7 @@
           "cardinality": "ONE",
           "displayName": "kotobaRegistryEntry",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KotobaRegistryEntry.registers-concept.ReleaseArtifact",
+          "linkTypeRid": "ri.KotobaRegistryEntry.kotoba-registry-entry-release-artifact.ReleaseArtifact",
           "objectTypeApiName": "KotobaRegistryEntry",
           "status": "ACTIVE"
         }
@@ -1904,7 +2279,7 @@
         "aliases": [],
         "apiName": "ReleaseArtifact",
         "datasources": [],
-        "description": "A versioned build artifact (WASM, JS bundle, or native binary) produced by the Watashi release pipeline.",
+        "description": "A published release artifact (WASM, native binary, or app bundle) with provenance and publication metadata.",
         "displayName": "Release Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -1914,24 +2289,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "artifactFormat": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ArtifactFormat",
-            "rid": "ri.ReleaseArtifact.artifactFormat",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "artifactName": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ArtifactName",
             "rid": "ri.ReleaseArtifact.artifactName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ReleaseArtifact.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1998,12 +2373,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublished": {
+          "isPublic": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPublished",
-            "rid": "ri.ReleaseArtifact.isPublished",
+            "displayName": "IsPublic",
+            "rid": "ri.ReleaseArtifact.isPublic",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ReleaseArtifact.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "provenanceDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProvenanceDigest",
+            "rid": "ri.ReleaseArtifact.provenanceDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublicationDigest",
+            "rid": "ri.ReleaseArtifact.publicationDigest",
             "status": {
               "type": "active"
             },
@@ -2016,6 +2427,18 @@
             },
             "displayName": "PublishedAt",
             "rid": "ri.ReleaseArtifact.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ReleaseArtifact.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2046,12 +2469,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "versionTag": {
+          "version": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "VersionTag",
-            "rid": "ri.ReleaseArtifact.versionTag",
+            "displayName": "Version",
+            "rid": "ri.ReleaseArtifact.version",
             "status": {
               "type": "active"
             },
@@ -2068,7 +2491,7 @@
     "TransportChannel": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2081,15 +2504,16 @@
           "cardinality": "ONE",
           "displayName": "relayNode",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RelayNode.routes-through-channel.TransportChannel",
+          "linkTypeRid": "ri.RelayNode.relay-node-transport-channel.TransportChannel",
           "objectTypeApiName": "RelayNode",
           "status": "ACTIVE"
         },
         {
-          "apiName": "connectedPeers",
-          "cardinality": "MANY",
-          "displayName": "connectedPeers",
-          "linkTypeRid": "ri.TransportChannel.connects-to-peer.PeerDiscoveryRecord",
+          "apiName": "peerDiscoveryRecord",
+          "cardinality": "ONE",
+          "displayName": "peerDiscoveryRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PeerDiscoveryRecord.peer-discovery-transport-channel.TransportChannel",
           "objectTypeApiName": "PeerDiscoveryRecord",
           "status": "ACTIVE"
         }
@@ -2098,7 +2522,7 @@
         "aliases": [],
         "apiName": "TransportChannel",
         "datasources": [],
-        "description": "A communication channel between a Watashi host and a relay node, supporting direct TLS, LAN UDP, or relay WSS modes.",
+        "description": "An active transport channel between two peers, supporting direct TLS, LAN UDP, or relay WSS modes.",
         "displayName": "Transport Channel",
         "icon": {
           "color": "#2D72D2",
@@ -2110,10 +2534,22 @@
         "properties": {
           "bandwidthKbps": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
             "displayName": "BandwidthKbps",
             "rid": "ri.TransportChannel.bandwidthKbps",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TransportChannel.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2168,6 +2604,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "establishedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EstablishedAt",
+            "rid": "ri.TransportChannel.establishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2204,24 +2652,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastProbedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastProbedAt",
-            "rid": "ri.TransportChannel.lastProbedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "latencyMs": {
             "dataType": {
               "type": "double"
             },
             "displayName": "LatencyMs",
             "rid": "ri.TransportChannel.latencyMs",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TransportChannel.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "probeCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ProbeCount",
+            "rid": "ri.TransportChannel.probeCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TransportChannel.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2258,54 +2730,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "watashiRelayNetworkGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "watashiRelayNetworkGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.watashi-relay-network-to-repository-anchor.NativeHostBuild",
+          "objectTypeApiName": "NativeHostBuild",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "watashiRelayNetworkDomainItems",
+          "cardinality": "MANY",
+          "displayName": "watashiRelayNetworkDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.watashi-relay-network-to-canonical-parent.NativeHostBuild",
+          "objectTypeApiName": "NativeHostBuild",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppWatashi",
-    "description": "Ontology for the Watashi decentralized relay network, modeling relay nodes, transport channels, release artifacts, and peer discovery across LAN, TLS, and WSS relay topologies.",
+    "description": "Governed ontology for the Watashi peer-to-peer relay network, covering native host builds, relay nodes, transport channels, peer discovery, release artifacts, and Kotoba registry entries.",
     "displayName": "Watashi Relay Network Ontology",
     "rid": "ri.ontology.main.ontology.network-awai-app-watashi-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

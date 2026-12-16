@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { RelayNode } from './RelayNode.js';
 import type { ReleaseArtifact } from './ReleaseArtifact.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +20,48 @@ import type {
 
 export namespace NativeHostBuild {
   export type PropertyKeys =
-    | 'buildNumber'
-    | 'builtAt'
+    | 'buildId'
+    | 'buildTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEnterprise'
-    | 'sbomHash'
-    | 'targetPlatform'
+    | 'isSigned'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sbomDigest'
+    | 'targetTriple'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly artifacts: ReleaseArtifact.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly relayNodes: RelayNode.ObjectSet;
+    readonly releaseArtifact: $SingleLinkAccessor<ReleaseArtifact>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BuildNumber'
+     *   display name: 'BuildId'
      */
-    readonly buildNumber: $PropType['integer'] | undefined;
+    readonly buildId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BuiltAt'
+     *   display name: 'BuildTimestamp'
      */
-    readonly builtAt: $PropType['timestamp'] | undefined;
+    readonly buildTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +95,33 @@ export namespace NativeHostBuild {
     /**
      *   property status: active
      *
-     *   display name: 'IsEnterprise'
+     *   display name: 'IsSigned'
      */
-    readonly isEnterprise: $PropType['boolean'] | undefined;
+    readonly isSigned: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SbomHash'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sbomHash: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetPlatform'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly targetPlatform: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SbomDigest'
+     */
+    readonly sbomDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetTriple'
+     */
+    readonly targetTriple: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +164,7 @@ export interface NativeHostBuild extends $ObjectTypeDefinition {
     strictProps: NativeHostBuild.StrictProps;
     requiredProps: 'entityId';
     apiName: 'NativeHostBuild';
-    description: 'A build of the Watashi native host binary targeting a specific platform and architecture.';
+    description: 'A signed Rust/WASM native host build artifact produced by the watashi-host crate, tracked through its build pipeline and provenance chain.';
     displayName: 'Native Host Build';
     icon: {
       type: 'blueprint';
@@ -146,13 +173,16 @@ export interface NativeHostBuild extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      artifacts: $ObjectMetadata.Link<ReleaseArtifact, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      relayNodes: $ObjectMetadata.Link<RelayNode, true>;
+      releaseArtifact: $ObjectMetadata.Link<ReleaseArtifact, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +191,21 @@ export interface NativeHostBuild extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BuildNumber'
+       *   display name: 'BuildId'
        */
-      buildNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      buildId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BuiltAt'
+       *   display name: 'BuildTimestamp'
        */
-      builtAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      buildTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +239,33 @@ export interface NativeHostBuild extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEnterprise'
+       *   display name: 'IsSigned'
        */
-      isEnterprise: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isSigned: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SbomHash'
+       *   display name: 'OntologyVerificationState'
        */
-      sbomHash: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetPlatform'
+       *   display name: 'RepositoryAnchorId'
        */
-      targetPlatform: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SbomDigest'
+       */
+      sbomDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetTriple'
+       */
+      targetTriple: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishReleaseArtifact {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    artifactFormat: {
-      displayName: 'ArtifactFormat';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     artifactName: {
       displayName: 'ArtifactName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,17 +53,41 @@ export namespace publishReleaseArtifact {
       nullable: false;
       type: 'string';
     };
-    isPublished: {
-      displayName: 'IsPublished';
+    isPublic: {
+      displayName: 'IsPublic';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    provenanceDigest: {
+      displayName: 'ProvenanceDigest';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    publicationDigest: {
+      displayName: 'PublicationDigest';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     publishedAt: {
       displayName: 'PublishedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,8 +101,8 @@ export namespace publishReleaseArtifact {
       nullable: false;
       type: 'string';
     };
-    versionTag: {
-      displayName: 'VersionTag';
+    version: {
+      displayName: 'Version';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,12 +110,12 @@ export namespace publishReleaseArtifact {
   };
 
   /**
-   * Publishes a release artifact to the registry and records the publication timestamp.
+   * Publishes a release artifact by computing provenance and publication digests and setting isPublic and publishedAt.
    */
   export interface Params {
-    readonly artifactFormat: ActionParam.PrimitiveType<'string'>;
-
     readonly artifactName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,21 +127,29 @@ export namespace publishReleaseArtifact {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isPublic?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly provenanceDigest?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly publicationDigest?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly versionTag: ActionParam.PrimitiveType<'string'>;
+    readonly version: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Publishes a release artifact to the registry and records the publication timestamp.
+     * Publishes a release artifact by computing provenance and publication digests and setting isPublic and publishedAt.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishReleaseArtifact.Params,
@@ -132,29 +164,33 @@ export namespace publishReleaseArtifact {
 }
 
 /**
- * Publishes a release artifact to the registry and records the publication timestamp.
+ * Publishes a release artifact by computing provenance and publication digests and setting isPublic and publishedAt.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} artifactFormat
  * @param {ActionParam.PrimitiveType<"string">} artifactName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
- * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPublic]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [provenanceDigest]
+ * @param {ActionParam.PrimitiveType<"string">} [publicationDigest]
+ * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} versionTag
+ * @param {ActionParam.PrimitiveType<"string">} version
  */
 export interface publishReleaseArtifact extends ActionDefinition<publishReleaseArtifact.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishReleaseArtifact';
-    description: 'Publishes a release artifact to the registry and records the publication timestamp.';
+    description: 'Publishes a release artifact by computing provenance and publication digests and setting isPublic and publishedAt.';
     displayName: 'Publish Release Artifact';
     modifiedEntities: {
       ReleaseArtifact: {

@@ -18,37 +18,41 @@ import type {
 
 export namespace ReleaseArtifact {
   export type PropertyKeys =
-    | 'artifactFormat'
     | 'artifactName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublished'
+    | 'isPublic'
+    | 'ontologyVerificationState'
+    | 'provenanceDigest'
+    | 'publicationDigest'
     | 'publishedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'versionTag';
+    | 'version';
 
   export interface Links {
     readonly kotobaRegistryEntry: $SingleLinkAccessor<KotobaRegistryEntry>;
-    readonly nativeHostBuild: $SingleLinkAccessor<NativeHostBuild>;
+    readonly nativeHostBuilds: NativeHostBuild.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactFormat'
-     */
-    readonly artifactFormat: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ArtifactName'
      */
     readonly artifactName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,15 +86,39 @@ export namespace ReleaseArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'IsPublic'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly isPublic: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProvenanceDigest'
+     */
+    readonly provenanceDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublicationDigest'
+     */
+    readonly publicationDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PublishedAt'
      */
     readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -106,9 +134,9 @@ export namespace ReleaseArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'VersionTag'
+     *   display name: 'Version'
      */
-    readonly versionTag: $PropType['string'] | undefined;
+    readonly version: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +167,7 @@ export interface ReleaseArtifact extends $ObjectTypeDefinition {
     strictProps: ReleaseArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ReleaseArtifact';
-    description: 'A versioned build artifact (WASM, JS bundle, or native binary) produced by the Watashi release pipeline.';
+    description: 'A published release artifact (WASM, native binary, or app bundle) with provenance and publication metadata.';
     displayName: 'Release Artifact';
     icon: {
       type: 'blueprint';
@@ -148,14 +176,14 @@ export interface ReleaseArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       kotobaRegistryEntry: $ObjectMetadata.Link<KotobaRegistryEntry, false>;
-      nativeHostBuild: $ObjectMetadata.Link<NativeHostBuild, false>;
+      nativeHostBuilds: $ObjectMetadata.Link<NativeHostBuild, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +192,15 @@ export interface ReleaseArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactFormat'
-       */
-      artifactFormat: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ArtifactName'
        */
       artifactName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,15 +234,39 @@ export interface ReleaseArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'IsPublic'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isPublic: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProvenanceDigest'
+       */
+      provenanceDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublicationDigest'
+       */
+      publicationDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PublishedAt'
        */
       publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,9 +282,9 @@ export interface ReleaseArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VersionTag'
+       *   display name: 'Version'
        */
-      versionTag: $PropertyDef<'string', 'nullable', 'single'>;
+      version: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ReleaseArtifact';
     status: 'ACTIVE';

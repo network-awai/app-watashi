@@ -1,0 +1,48 @@
+; Markdown Documentation OaC Manifest for network-awai/app-watashi
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.watashirelaynetwork.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/app-watashi")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 6)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 4077)
+    (:md/sha256 "742685164456784153b86dadd15393646e654c35419d76169227948d643db31c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "CHANGELOG.md")
+    (:md/role :doc)
+    (:md/bytes 1662)
+    (:md/sha256 "ef78a753fe9807de2b8fcb5df50f06cd3b113835c8d289e03430fb97dbb54654"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "ENTERPRISE.md")
+    (:md/role :doc)
+    (:md/bytes 12061)
+    (:md/sha256 "5f3bc2a73d729f6cbbe547a1d88f719d71e64f5b46162e2c3ad516e23a288064"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/watashi-release-aiueos-dapp.md")
+    (:md/role :doc)
+    (:md/bytes 2473)
+    (:md/sha256 "0e14815ebf027c6422d9404ae00e983f45cd773b779fe55655da3fcd8235f5ae"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "relay-d1/README.md")
+    (:md/role :readme)
+    (:md/bytes 1203)
+    (:md/sha256 "54c8dc2c593e6f3fc1dc4f67428dd62ebdd23560c9740350152106a668197f46"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "relay/README.md")
+    (:md/role :readme)
+    (:md/bytes 1547)
+    (:md/sha256 "630ade2865346c589b7dd88ebc593f19258d7024273d8b6741c36b983dd11498"))
+
+)

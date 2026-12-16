@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace signNativeHostBuild {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    buildNumber: {
-      displayName: 'BuildNumber';
+    buildId: {
+      displayName: 'BuildId';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
     };
-    builtAt: {
-      displayName: 'BuiltAt';
+    buildTimestamp: {
+      displayName: 'BuildTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,20 +59,32 @@ export namespace signNativeHostBuild {
       nullable: false;
       type: 'string';
     };
-    isEnterprise: {
-      displayName: 'IsEnterprise';
+    isSigned: {
+      displayName: 'IsSigned';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    sbomHash: {
-      displayName: 'SbomHash';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    targetPlatform: {
-      displayName: 'TargetPlatform';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sbomDigest: {
+      displayName: 'SbomDigest';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetTriple: {
+      displayName: 'TargetTriple';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,12 +104,14 @@ export namespace signNativeHostBuild {
   };
 
   /**
-   * Applies enterprise code-signing to a native host build and updates the SBOM hash.
+   * Applies a cryptographic signature to a native host build artifact, setting isSigned to true and computing the validationDigest.
    */
   export interface Params {
-    readonly buildNumber: ActionParam.PrimitiveType<'integer'>;
+    readonly buildId: ActionParam.PrimitiveType<'string'>;
 
-    readonly builtAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly buildTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +123,15 @@ export namespace signNativeHostBuild {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEnterprise?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isSigned?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly sbomHash: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly targetPlatform: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sbomDigest?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetTriple: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace signNativeHostBuild {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Applies enterprise code-signing to a native host build and updates the SBOM hash.
+     * Applies a cryptographic signature to a native host build artifact, setting isSigned to true and computing the validationDigest.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: signNativeHostBuild.Params,
@@ -132,29 +156,32 @@ export namespace signNativeHostBuild {
 }
 
 /**
- * Applies enterprise code-signing to a native host build and updates the SBOM hash.
+ * Applies a cryptographic signature to a native host build artifact, setting isSigned to true and computing the validationDigest.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} buildNumber
- * @param {ActionParam.PrimitiveType<"timestamp">} [builtAt]
+ * @param {ActionParam.PrimitiveType<"string">} buildId
+ * @param {ActionParam.PrimitiveType<"timestamp">} buildTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isEnterprise]
- * @param {ActionParam.PrimitiveType<"string">} sbomHash
- * @param {ActionParam.PrimitiveType<"string">} targetPlatform
+ * @param {ActionParam.PrimitiveType<"boolean">} [isSigned]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [sbomDigest]
+ * @param {ActionParam.PrimitiveType<"string">} targetTriple
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface signNativeHostBuild extends ActionDefinition<signNativeHostBuild.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'signNativeHostBuild';
-    description: 'Applies enterprise code-signing to a native host build and updates the SBOM hash.';
+    description: 'Applies a cryptographic signature to a native host build artifact, setting isSigned to true and computing the validationDigest.';
     displayName: 'Sign Native Host Build';
     modifiedEntities: {
       NativeHostBuild: {
